@@ -50,7 +50,7 @@ html,body{margin:0;height:100%;background:#0d1b2a;overflow:hidden}
      ★ শুধু এই এক লাইনে আপনার Apps Script Web App URL বসান ★
      (Apps Script → Deploy → Manage deployments → Web app URL; শেষে /exec থাকবে)
      ============================================================ -->
-<script>var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwK_BOlVsjNqtjXPu853lTZI1jzqJeqshVePA0cPeMbLcPgbtnvKx8wevsspd_84jU_NQ/exec";</script>
+<script>var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8AMcsgz8sGuA3WBcBzYvszLkk-PkRZ32UpZlmgWgFW_b23Ap6oLhIYWMsAfh7bRo/exec";</script>
 
 <iframe id="app" title="ZettoPay" allow="clipboard-write; fullscreen; camera; microphone; geolocation" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
@@ -73,7 +73,7 @@ html,body{margin:0;height:100%;background:#0d1b2a;overflow:hidden}
   function hideSplash() { splash.classList.add('hide'); }
   frame.addEventListener('load', hideSplash);
   setTimeout(hideSplash, 15000);                       // নেট ধীর হলেও স্প্ল্যাশ আটকে থাকবে না
-  frame.src = APPS_SCRIPT_URL;
+  frame.src = APPS_SCRIPT_URL + (location.search || '');   // v45: ?s= (স্টোর) / ?q= (হিসাবের লিঙ্ক) অ্যাপে পাঠায়
 
   /* ---------- Service Worker ---------- */
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -86,6 +86,7 @@ html,body{margin:0;height:100%;background:#0d1b2a;overflow:hidden}
   var deferred = null, timerDone = false, hideT = null;
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  if (/[?&](s|q)=/.test(location.search)) return;       // v45: কাস্টমারের স্টোর/হিসাবের লিঙ্কে অ্যাপ-ডাউনলোড ব্যানার নয়
   if (standalone) return;                               // ইনস্টল করা থাকলে আর দেখাবে না
 
   function hide() { box.classList.remove('show'); clearTimeout(hideT); }

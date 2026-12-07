@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>ZettoPay</title>
+<!--
+  v51 — ছোট লিঙ্ক (short link)
+  GitHub Pages-এ কোনো পাতা না পেলে এই 404.html দেখায়। এখানে আমরা এমন লিঙ্ক ধরে অ্যাপের স্টোরে পাঠাই:
+      আপনার-ডোমেইন/rahim-sylhet        →  /?s=rahim-sylhet
+      আপনার-ডোমেইন/rahim-sylhet/bio    →  /?s=rahim-sylhet&src=bio
+  শর্ত: ওয়েবসাইট নিজের ডোমেইনের একদম মূলে (root) থাকতে হবে (যেমন https://zettopay.online)।
+  ফাইলটা index.html-এর পাশেই রাখুন (একই ফোল্ডার/রিপোজিটরির মূলে), নাম অবশ্যই 404.html।
+-->
+<script>
+(function () {
+  var parts = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+  var slugOk = parts.length >= 1 && parts.length <= 2 && /^[a-z0-9]+(-[a-z0-9]+)*$/i.test(parts[0]) && parts[0].length >= 3 && parts[0].length <= 24;
+  var srcOk = parts.length === 1 || /^[a-z0-9_-]{1,20}$/i.test(parts[1]);
+  if (slugOk && srcOk) {
+    var q = '?s=' + encodeURIComponent(parts[0].toLowerCase());
+    if (parts[1]) q += '&src=' + encodeURIComponent(parts[1].toLowerCase());
+    var rest = location.search ? location.search.replace(/^\?/, '') : '';
+    location.replace('/' + q + (rest ? '&' + rest : ''));
+  } else {
+    document.addEventListener('DOMContentLoaded', function () { document.getElementById('nf').style.display = 'block'; });
+  }
+})();
+</script>
+</head>
+<body style="margin:0;background:#0d1b2a;color:#e8eef7;font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif">
+<div id="nf" style="display:none;text-align:center;padding:80px 20px">
+  <div style="font-size:42px">🔎</div>
+  <div style="font-size:18px;margin:10px 0">পেজটি পাওয়া যায়নি</div>
+  <a href="/" style="color:#7db3ff">হোম পেজে যান</a>
+</div>
+</body>
+</html>
